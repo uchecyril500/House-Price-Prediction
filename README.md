@@ -2,11 +2,11 @@
 
 **An End-to-End Machine Learning Project | Developed by @uchecyril**
 
-An end-to-end machine learning project that predicts residential house prices using property characteristics from the Ames Housing dataset.
+An end-to-end machine learning project that predicts residential house prices using property characteristics from the Ames Housing Dataset.
 
-The project covers the complete machine learning workflow, from exploratory data analysis and data preprocessing to model development, evaluation, model persistence, and deployment through an interactive Streamlit application.
+This project demonstrates the complete machine learning workflow, including exploratory data analysis, data preprocessing, model development, evaluation, model persistence, and deployment through an interactive Streamlit application.
 
-The application allows users to upload property datasets, generate house-price predictions, review prediction results, and download the results as CSV files.
+The application allows users to upload compatible property datasets, generate house-price predictions, review prediction summaries, and download the results as CSV files.
 
 ---
 
@@ -21,9 +21,7 @@ The objective of this project is to develop a machine learning model capable of 
 - Neighbourhood and location.
 - Construction year and other property features.
 
-The trained model learns relationships between these characteristics and historical house sale prices.
-
-A Streamlit web application was developed to make the trained model accessible through a simple user interface. Users can upload a CSV dataset, generate predictions, view summary statistics, and download the predicted prices.
+A Streamlit web application was developed to make the trained model accessible through a simple user interface.
 
 ## 🎯 Project Objectives
 
@@ -31,50 +29,44 @@ A Streamlit web application was developed to make the trained model accessible t
 - Identify important features and relationships affecting house prices.
 - Handle missing values and prepare data for machine learning.
 - Build and compare multiple regression models.
-- Evaluate model performance using appropriate regression metrics.
+- Evaluate model performance using regression metrics.
 - Save the best-performing model and preprocessing pipeline.
 - Develop an interactive Streamlit application.
 - Generate predictions for previously unseen property records.
-- Document and organise the project for reproducibility and future development.
+- Publish and document the project on GitHub.
 
 ## 📂 Dataset
 
-**Dataset:** Ames Housing Dataset
-
-**Source:** Kaggle — House Prices: Advanced Regression Techniques.
-
-**Dataset location:** Ames, Iowa, USA.
-
-The dataset contains information about residential properties, including their physical characteristics, quality, condition, location, and sale prices.
+**Dataset:** Ames Housing Dataset  
+**Source:** Kaggle — House Prices: Advanced Regression Techniques  
+**Location represented:** Ames, Iowa, USA
 
 | Dataset | Records | Columns |
 |---|---:|---:|
 | Training data | 1,460 | 81 |
 | Test data | 1,459 | 80 |
 
-The training dataset contains the target variable, `SalePrice`, while the test dataset does not.
+The training dataset contains the target variable `SalePrice`, while the test dataset does not.
 
 The original CSV files were preserved without modification.
-
-The training dataset was used for model development and evaluation, while the test dataset was used to generate predictions for previously unseen properties.
 
 ## 🔍 Exploratory Data Analysis (EDA)
 
 Exploratory Data Analysis was performed to understand the dataset before model development.
 
-Key activities included:
+Activities included:
 
 - Dataset structure and statistical summaries.
 - Numerical and categorical feature analysis.
 - Missing-value investigation.
-- Sale price distribution analysis.
+- Sale-price distribution analysis.
 - Correlation analysis.
-- Relationship between house quality and sale price.
-- Relationship between living area and sale price.
+- House quality and sale-price relationships.
+- Living area and sale-price relationships.
 - Neighbourhood-based price comparisons.
 - Outlier investigation.
 
-Some of the strongest observed correlations with `SalePrice` included:
+Some of the strongest observed correlations with `SalePrice` were:
 
 | Feature | Correlation |
 |---|---:|
@@ -84,7 +76,7 @@ Some of the strongest observed correlations with `SalePrice` included:
 | GarageArea | 0.623 |
 | TotalBsmtSF | 0.614 |
 
-These findings helped establish an understanding of the characteristics associated with residential property prices.
+These findings helped establish an understanding of the property characteristics associated with sale prices.
 
 ## 🧹 Data Cleaning and Preprocessing
 
@@ -94,7 +86,7 @@ The preprocessing workflow included:
 2. Identifying numerical and categorical features.
 3. Investigating and handling missing values.
 4. Applying median imputation to selected numerical features.
-5. Representing confirmed property absences, such as no garage or basement, using appropriate categories.
+5. Representing confirmed property absences using appropriate categories.
 6. Removing the `Id` column from model inputs while preserving identifiers for prediction output.
 7. Building an automated Scikit-learn preprocessing pipeline.
 8. Applying One-Hot Encoding to categorical features.
@@ -112,9 +104,9 @@ An 80/20 training-validation split was used:
 - Training: 1,168 properties.
 - Validation: 292 properties.
 
-The preprocessing transformations were fitted on the training portion only to prevent data leakage.
+Preprocessing transformations were fitted on the training portion only to prevent data leakage.
 
-## 🤖 Model Development
+## 🤖 Model Development and Evaluation
 
 Three regression algorithms were trained and evaluated:
 
@@ -122,13 +114,13 @@ Three regression algorithms were trained and evaluated:
 2. Extra Trees Regressor.
 3. Gradient Boosting Regressor.
 
-### Model Evaluation Results
-
 The models were evaluated using:
 
 - Mean Absolute Error (MAE).
 - Root Mean Squared Error (RMSE).
 - R² Score.
+
+### Model Evaluation Results
 
 | Model | MAE | RMSE | R² Score |
 |---|---:|---:|---:|
@@ -148,15 +140,15 @@ Gradient Boosting achieved the strongest validation performance among the three 
 
 The selected model was subsequently retrained using all 1,460 labelled training records.
 
-The complete preprocessing and prediction pipeline was saved using Joblib.
+The complete preprocessing and prediction pipeline was saved using Joblib as:
 
-This allows the application to process new property records and generate predictions without retraining the model every time a user makes a prediction.
+`models/house_price_model.pkl`
+
+This allows the application to process new property records without retraining the model for every prediction request.
 
 ## 🌐 Streamlit Web Application
 
 An interactive web application was developed using Streamlit.
-
-The application provides a user-friendly interface for uploading housing datasets and generating predictions using the trained Gradient Boosting model.
 
 ### Application Features
 
@@ -164,10 +156,10 @@ The application provides a user-friendly interface for uploading housing dataset
 - Uploaded dataset preview.
 - Automated house-price prediction.
 - Prediction summary statistics.
-- Average, highest, and lowest predicted house prices.
+- Average, highest, and lowest predicted prices.
 - Prediction results table.
 - Downloadable prediction CSV file.
-- Responsive, professionally styled user interface.
+- Professionally styled user interface.
 
 ### Application Screenshots
 
@@ -183,69 +175,26 @@ The application provides a user-friendly interface for uploading housing dataset
 
 ![House Price Prediction Results](results/screenshots/prediction_results.png)
 
-### How to Use the House Price Prediction Application
+## 🚀 Using the Application
 
-The application is designed to accept CSV files containing property information in the required Ames Housing feature format.
+1. Open the deployed application or launch it locally.
+2. Prepare a CSV file containing the required Ames Housing property features.
+3. Under **Upload Your House Dataset**, click **Browse files** or drag and drop the CSV file.
+4. Review the uploaded dataset preview.
+5. Click **Predict House Prices**.
+6. Review the generated predictions and summary statistics.
+7. Download the prediction results as a CSV file.
 
-Follow these steps to generate house-price predictions:
-
-**Step 1: Open the application**
-
-Launch the application in your web browser.
-
-**Step 2: Prepare your property dataset**
-
-Prepare a CSV file containing the required property features.
-
-The file should follow the same feature structure and definitions used during model training.
-
-**Step 3: Upload your CSV file**
-
-Under **Upload Your House Dataset**, click **Browse files** and select your CSV file.
-
-You can also drag and drop the file into the upload area.
-
-**Step 4: Review the uploaded dataset**
-
-After uploading, the application displays a preview of the dataset and indicates how many property records were detected.
-
-Check that the uploaded data is correct before proceeding.
-
-**Step 5: Generate predictions**
-
-Navigate to the **Generate Predictions** section and click:
-
-**Predict House Prices**
-
-The application will process the uploaded records and generate estimated sale prices using the saved machine learning pipeline.
-
-**Step 6: Review the prediction results**
-
-Review the generated results, including the predicted prices and available summary statistics.
-
-The application provides information such as:
-
-- Average predicted house price.
-- Highest predicted house price.
-- Lowest predicted house price.
-- Individual predicted prices for uploaded property records.
-
-**Step 7: Download your predictions**
-
-Download the generated prediction results as a CSV file for further analysis or record keeping.
-
-The prediction output includes the property identifier and its predicted sale price.
-
-**Important:** The application uses an already-trained model. Uploading a dataset and generating predictions does not retrain the model.
+The application uses an already-trained model. Uploading a dataset does not retrain the model.
 
 ## 📋 Input Data Requirements
 
-The trained model expects **79 predictor features** from the Ames Housing dataset:
+The trained model expects **79 predictor features**:
 
 - 36 numerical features.
 - 43 categorical features.
 
-The application automatically retrieves the expected feature names from the saved model and checks uploaded CSV files to ensure that all required columns are present.
+The application checks uploaded CSV files against the expected feature names retrieved from the saved model.
 
 ### Required Input Format
 
@@ -253,25 +202,13 @@ The application automatically retrieves the expected feature names from the save
 - Column names must match the original Ames Housing feature names.
 - Numerical and categorical values must follow the expected feature definitions and measurement units.
 - The `Id` column is optional. If provided, it is retained to identify individual prediction results.
-- The `SalePrice` column is not required because it is the value the model predicts.
+- The `SalePrice` column is not required.
 - Additional columns that are not required by the model are ignored.
-- Some missing cell values can be handled automatically by the saved preprocessing pipeline.
+- Some missing cell values can be handled by the saved preprocessing pipeline.
 
 The application automatically arranges the required features in the correct order before generating predictions.
 
-### Suitable Data Sources
-
-Suitable input data may come from:
-
-1. The original Kaggle Ames Housing test dataset.
-2. Other property records from Ames, Iowa, provided they follow the same feature definitions.
-3. Custom property datasets accurately converted into the required 79-feature format.
-
-A simple property listing containing only an address, number of bedrooms, bathrooms, and asking price is insufficient.
-
-**Important:** Although the application can technically generate predictions for compatible datasets from other geographical locations, the model was trained using historical housing data from Ames, Iowa, USA. Predictions for other housing markets have not been independently validated and should be treated as experimental estimates.
-
-### Examples of Required Property Features
+### Examples of Required Features
 
 | Feature | Description | Example |
 |---|---|---:|
@@ -284,57 +221,40 @@ A simple property listing containing only an address, number of bedrooms, bathro
 | LotArea | Lot size in square feet | 9000 |
 | Neighborhood | Physical location within Ames | CollgCr |
 
-These values are illustrative examples, not a complete input file.
+These are illustrative examples, not a complete input file.
 
-For the full list of features, their definitions, and accepted categories, refer to the original `data_description.txt` file supplied with the Ames Housing dataset.
+For the full feature definitions and accepted categories, refer to the original `data_description.txt` supplied with the Kaggle dataset.
 
-### Where Should Input Data Come From?
-
-Suitable input data can come from:
-
-1. **The original Kaggle Ames Housing test dataset:** This is the most straightforward way to test the application because it already follows the expected feature structure.
-
-2. **Property records from the Ames Housing market:** Other property records may be used if their information can be accurately mapped to the 79 required features.
-
-3. **Custom property datasets:** A custom dataset can be prepared from property surveys, records, or other sources, provided that all required features are represented using the correct definitions and measurement units.
-
-**Important input requirement:** A simple property listing containing only an address, number of bedrooms, number of bathrooms, and asking price is not sufficient. The current model requires the complete set of 79 predictor features in the expected format.
-
-Missing values may be handled by the saved preprocessing pipeline, but missing information should not be confused with information that has never been collected or cannot be reliably established.
+**Important:** A simple property listing containing only an address, number of bedrooms, bathrooms, and asking price is insufficient. The current model requires the complete set of 79 predictor features.
 
 ## 🌍 Model Scope and Limitations
-
-This is an important consideration when interpreting the predictions.
 
 The model was trained using historical residential property data from **Ames, Iowa, USA**.
 
 It learned relationships between property characteristics and sale prices within that particular housing market.
 
-Although the application can technically generate predictions for unfamiliar property records when they follow the expected input structure, this does not mean that the predictions will be accurate in every location.
+Although the application can technically generate predictions for compatible property records from other locations, this does not mean those predictions will be accurate.
 
-### What Types of Properties Can the Model Predict?
-
-| Property location or input | Expected suitability |
+| Property location | Expected suitability |
 |---|---|
 | Properties represented in the Ames dataset | Most appropriate use |
-| Other properties in Ames with compatible features | Reasonable estimates, subject to model limitations |
-| Properties elsewhere in Iowa | Uncertain; not independently validated |
-| Properties in New York or California | Not reliably validated |
-| Properties in Austria | Not reliably validated |
-| Properties in Nigeria | Not reliably validated |
-
-The model has not been trained or validated on housing markets outside Ames, Iowa.
+| Other properties in Ames with compatible features | Reasonable estimates, subject to limitations |
+| Other locations in Iowa | Uncertain; not independently validated |
+| New York or California | Not reliably validated |
+| Austria | Not reliably validated |
+| Nigeria | Not reliably validated |
 
 Differences in construction practices, property values, land prices, economic conditions, currencies, neighbourhood characteristics, and local market behaviour can significantly affect prediction accuracy.
 
 Therefore:
 
-- Predictions should be treated as estimates, not guaranteed market values.
-- The model should not be used as a professional property valuation service.
-- Predictions for properties outside the original market should be treated as experimental.
-- The validation metrics do not guarantee accuracy for every unseen property.
+- Predictions are estimates, not guaranteed market values.
+- The application is not a professional property valuation service.
+- Predictions outside Ames should be treated as experimental.
+- Validation metrics do not guarantee accuracy for every unseen property.
+- The model does not automatically account for current market changes, inflation, interest rates, or other external economic factors.
 
-To develop a reliable house-price prediction model for another country or housing market, representative local property sales data would be required. The model would then need to be retrained and evaluated using that market's data.
+A reliable model for another country or housing market would require representative local property sales data, followed by retraining and evaluation.
 
 ## 🛠️ Technologies and Tools
 
@@ -351,6 +271,7 @@ To develop a reliable house-price prediction model for another country or housin
 | Jupyter Notebook | Data analysis and experimentation |
 | VS Code | Development environment |
 | Git and GitHub | Version control and project hosting |
+| Render | Cloud application hosting |
 
 ## 📁 Project Structure
 
@@ -378,8 +299,6 @@ To develop a reliable house-price prediction model for another country or housin
 │       ├── dataset_upload.png
 │       └── prediction_results.png
 │
-├── src/
-│
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -387,7 +306,7 @@ To develop a reliable house-price prediction model for another country or housin
 
 The original dataset files and processed data are excluded from GitHub through `.gitignore`. They must be obtained or generated separately when reproducing the complete workflow.
 
-## ⚙️ Installation and Setup
+## ⚙️ Installation and Local Setup
 
 ### Prerequisites
 
@@ -398,7 +317,7 @@ The original dataset files and processed data are excluded from GitHub through `
 ### 1. Clone the repository
 
 ```bash
-git clone https://https://github.com/uchecyril500/02-House-Price-Prediction.git
+git clone https://github.com/uchecyril500/02-House-Price-Prediction.git
 ```
 
 ### 2. Navigate into the project directory
@@ -431,15 +350,15 @@ The project uses pinned dependency versions to help maintain compatibility with 
 
 ### 6. Check the trained model
 
-Ensure that the trained model file is available inside:
+Ensure that this file exists:
 
 ```text
 models/house_price_model.pkl
 ```
 
-The application requires this saved model pipeline to generate predictions.
+The application requires the saved model pipeline to generate predictions.
 
-The original Kaggle training and test datasets are required for reproducing the complete data analysis and model development workflow. They are not required for ordinary application use if the trained model file is already available.
+The original Kaggle datasets are needed to reproduce the complete data analysis and model development workflow. They are not required for ordinary application use if the trained model file is available.
 
 ### 7. Launch the Streamlit application
 
@@ -449,24 +368,43 @@ From the project root directory, run:
 python -m streamlit run app/app.py
 ```
 
-The application will be available locally at:
+Open the following address in your browser:
 
 ```text
 http://localhost:8501
 ```
 
-Open the address in your web browser to access the House Price Predictor.
+## ☁️ Deployment on Render
+
+The application is configured for deployment as a Python Web Service on Render.
+
+### Deployment configuration
+
+| Setting | Value |
+|---|---|
+| Repository | `uchecyril500/02-House-Price-Prediction` |
+| Branch | `main` |
+| Runtime | Python 3 |
+| Root Directory | Leave blank |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `streamlit run app/app.py --server.address 0.0.0.0 --server.port $PORT` |
+
+The deployment uses the saved model file committed to the GitHub repository.
+
+**Public application URL:** To be added after successful Render deployment.
+
+The free Render instance may spin down after inactivity, which can cause a delay when the application is opened again.
 
 ## 📊 Prediction Output
 
 The final model generated predictions for all 1,459 records in the Kaggle test dataset.
 
-The Kaggle submission file was created with the required columns:
+The Kaggle submission file was created with:
 
 - `Id`
 - `SalePrice`
 
-The application was also tested locally using the original test dataset.
+The Streamlit application was tested locally using the original test dataset.
 
 Prediction generation and CSV downloading were successfully verified.
 
@@ -480,7 +418,6 @@ Potential improvements include:
 - Additional feature engineering.
 - Further model comparisons.
 - Improved model explainability using feature importance and SHAP.
-- Public deployment of the Streamlit application.
 - Enhanced property-level prediction interfaces.
 - Additional input validation and user guidance.
 - Training and evaluating models on property datasets from other geographical markets.
@@ -491,10 +428,10 @@ Potential improvements include:
 - The model was developed using historical housing data from Ames, Iowa.
 - The model has not been validated for other countries or housing markets.
 - Predictions depend on the quality, completeness, and compatibility of uploaded property data.
-- The validation metrics represent performance on a held-out portion of the available training dataset, not a guarantee of performance on every unseen property.
-- The model estimates sale prices based on patterns learned from historical data. It does not automatically account for current market changes, inflation, interest rates, or other external economic factors.
+- Validation metrics represent performance on a held-out portion of the training dataset, not a guarantee of performance on every unseen property.
+- The model does not automatically account for current market changes or external economic factors.
 
-The application should therefore be considered a machine learning demonstration and estimation tool rather than a replacement for a professional property valuation.
+The application should therefore be considered a machine learning demonstration and estimation tool rather than a replacement for professional property valuation.
 
 ## 👨‍💻 Author
 
