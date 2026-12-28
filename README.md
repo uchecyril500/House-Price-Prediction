@@ -398,7 +398,7 @@ The original dataset files and processed data are excluded from GitHub through `
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/02-House-Price-Prediction.git
+git clone https://https://github.com/uchecyril500/02-House-Price-Prediction.git
 ```
 
 ### 2. Navigate into the project directory
