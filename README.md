@@ -1,5 +1,3 @@
-
-
 # 🏡 House Price Prediction — Ames Housing Dataset
 
 **An End-to-End Machine Learning Project | Developed by @uchecyril**
@@ -378,9 +376,15 @@ http://localhost:8501
 
 ## ☁️ Deployment on Render
 
-The application is configured for deployment as a Python Web Service on Render.
+The application is deployed as a Python Web Service on Render.
 
-### Deployment configuration
+### Live Application
+
+**Public application URL:** https://house-price-prediction-3voy.onrender.com
+
+[Click here to open the live House Price Predictor application](https://house-price-prediction-3voy.onrender.com)
+
+### Deployment Configuration
 
 | Setting | Value |
 |---|---|
@@ -392,8 +396,6 @@ The application is configured for deployment as a Python Web Service on Render.
 | Start Command | `streamlit run app/app.py --server.address 0.0.0.0 --server.port $PORT` |
 
 The deployment uses the saved model file committed to the GitHub repository.
-
-**Public application URL:** To be added after successful Render deployment.
 
 The free Render instance may spin down after inactivity, which can cause a delay when the application is opened again.
 
