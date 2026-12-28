@@ -1,3 +1,5 @@
+
+
 # 🏡 House Price Prediction — Ames Housing Dataset
 
 **An End-to-End Machine Learning Project | Developed by @uchecyril**
@@ -276,7 +278,7 @@ A reliable model for another country or housing market would require representat
 ## 📁 Project Structure
 
 ```text
-02-House-Price-Prediction/
+House-Price-Prediction/
 │
 ├── app/
 │   └── app.py
@@ -317,13 +319,13 @@ The original dataset files and processed data are excluded from GitHub through `
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/uchecyril500/02-House-Price-Prediction.git
+git clone https://github.com/uchecyril500/House-Price-Prediction.git
 ```
 
 ### 2. Navigate into the project directory
 
 ```bash
-cd 02-House-Price-Prediction
+cd House-Price-Prediction
 ```
 
 ### 3. Create a virtual environment
@@ -382,7 +384,7 @@ The application is configured for deployment as a Python Web Service on Render.
 
 | Setting | Value |
 |---|---|
-| Repository | `uchecyril500/02-House-Price-Prediction` |
+| Repository | `uchecyril500/House-Price-Prediction` |
 | Branch | `main` |
 | Runtime | Python 3 |
 | Root Directory | Leave blank |
